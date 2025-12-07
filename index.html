@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Birthday, Anjali 🌸</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* FULL SCREEN LAYOUT */
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #fdf8ff 0, #f7edf9 40%, #f3e8ff 100%);
+      color: #332632;
+      overflow-x: hidden;
+    }
+
+    /* SAKURA HEADER BACKGROUND */
+    .sakura-header-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 400px;
+      background-image: url('sakura-background.png');
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      z-index: 0;
+      opacity: 0;
+      animation: fadeInSakura 1.2s ease-out forwards;
+    }
+
+    /* Gradient overlay for text readability */
+    .sakura-header-bg::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.85) 0%, rgba(255, 248, 252, 0.75) 40%, rgba(255, 255, 255, 0.5) 70%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+    }
+
+    @keyframes fadeInSakura {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .container {
+      width: 100%;
+      min-height: 100vh;
+      padding: 24px clamp(16px, 5vw, 60px);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border-radius: 0;
+      box-shadow: none;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    @media (min-width: 900px) {
+      .container {
+        padding: 32px clamp(40px, 7vw, 96px);
+      }
+    }
+
+    /* Floating background petals */
+    .petal {
+      position: absolute;
+      width: 20px;
+      height: 38px;
+      border-radius: 50% 50% 10% 10%;
+      background: linear-gradient(145deg, #ffe6f2, #f7d2eb);
+      opacity: 0.5;
+      filter: blur(0.4px);
+      animation: floatPetal 18s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .petal:nth-child(1) { top: -20px; left: 12%; animation-delay: 0s; }
+    .petal:nth-child(2) { top: 10%; left: -10px; animation-delay: 3s; transform: rotate(14deg); }
+    .petal:nth-child(3) { bottom: -30px; left: 30%; animation-delay: 6s; transform: rotate(-12deg); }
+    .petal:nth-child(4) { bottom: -20px; right: 14%; animation-delay: 9s; }
+    .petal:nth-child(5) { top: 20%; right: -18px; animation-delay: 12s; }
+
+    @keyframes floatPetal {
+      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.6; }
+      50% { transform: translateY(-140px) translateX(30px) rotate(15deg); }
+      100% { transform: translateY(-260px) translateX(-20px) rotate(-10deg); opacity: 0; }
+    }
+
+    /* SAKURA TREE */
+    .sakura-tree {
+      position: absolute;
+      bottom: -20px;
+      right: -10px;
+      width: 180px;
+      height: 240px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @media (max-width: 700px) {
+      .sakura-tree {
+        opacity: 0.65;
+        right: -40px;
+        bottom: -40px;
+        transform: scale(0.85);
+      }
+    }
+
+    .sakura-trunk {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 28px;
+      height: 130px;
+      border-radius: 20px;
+      background: linear-gradient(to bottom, #8c5b47, #5f3a2c);
+      box-shadow: 0 0 0 2px rgba(77, 43, 33, 0.25);
+    }
+
+    .sakura-branch {
+      position: absolute;
+      bottom: 90px;
+      width: 70px;
+      height: 16px;
+      border-radius: 16px;
+      background: linear-gradient(to right, #7b4d3d, #5b3528);
+    }
+
+    .sakura-branch.left {
+      left: 10px;
+      transform: rotate(-15deg);
+    }
+
+    .sakura-branch.right {
+      right: 10px;
+      transform: rotate(15deg);
+    }
+
+    .sakura-canopy {
+      position: absolute;
+      bottom: 110px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 160px;
+      height: 110px;
+      border-radius: 80px 80px 60px 60px;
+      background: radial-gradient(circle at 30% 0%, #ffeafa 0, #ffd5f0 50%, #f6b8de 100%);
+      box-shadow: 0 12px 25px rgba(193, 133, 174, 0.6);
+    }
+
+    .sakura-canopy::before,
+    .sakura-canopy::after {
+      content: "";
+      position: absolute;
+      width: 90px;
+      height: 70px;
+      border-radius: 70px;
+      background: radial-gradient(circle at 30% 0%, #ffeefe 0, #ffd7f2 55%, #f3b7dc 100%);
+    }
+
+    .sakura-canopy::before {
+      left: -10px;
+      top: 10px;
+    }
+
+    .sakura-canopy::after {
+      right: -10px;
+      top: 18px;
+    }
+
+    /* Sakura petals falling from tree */
+    .sakura-petal {
+      position: absolute;
+      width: 14px;
+      height: 22px;
+      border-radius: 60% 60% 40% 40%;
+      background: radial-gradient(circle at 30% 0%, #ffe6f5 0, #ffbfdc 70%);
+      opacity: 0;
+      animation: sakuraFall 12s linear infinite;
+      pointer-events: none;
+    }
+
+    .sakura-petal:nth-child(4) { left: 35%; top: 110px; animation-delay: 0s; }
+    .sakura-petal:nth-child(5) { left: 55%; top: 100px; animation-delay: 4s; }
+    .sakura-petal:nth-child(6) { left: 70%; top: 90px; animation-delay: 2s; }
+    .sakura-petal:nth-child(7) { left: 20%; top: 90px; animation-delay: 6s; }
+    .sakura-petal:nth-child(8) { left: 45%; top: 95px; animation-delay: 8s; }
+
+    @keyframes sakuraFall {
+      0%   { transform: translate(0,0) rotate(0deg);   opacity: 0; }
+      10%  { opacity: 0.9; }
+      50%  { transform: translate(-30px, 80px) rotate(40deg); opacity: 0.8; }
+      100% { transform: translate(-80px, 180px) rotate(80deg); opacity: 0; }
+    }
+
+    /* HEADER */
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: slideUpFadeIn 0.8s ease-out 0.4s forwards;
+    }
+
+    @keyframes slideUpFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 32px;
+      }
+    }
+
+    .title-block {
+      max-width: 560px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(244, 230, 249, 0.9);
+      border: 1px solid rgba(211, 179, 232, 0.9);
+      color: #7c569e;
+      margin-bottom: 10px;
+    }
+
+    .tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #7c569e;
+    }
+
+    h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2rem, 3vw, 2.6rem);
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+      color: #3b2936;
+    }
+
+    h1 span.name {
+      color: #9c578e;
+      white-space: nowrap;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: #70546a;
+      max-width: 460px;
+    }
+
+    /* LILY ILLUSTRATION */
+    .lily-illustration {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      margin-top: 12px;
+      margin-left: auto;
+      cursor: pointer;
+      animation: lilySway 5s ease-in-out infinite;
+    }
+
+    .lily-illustration::after {
+      content: "Click the lily";
+      position: absolute;
+      bottom: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.75rem;
+      color: #8a668e;
+      opacity: 0.8;
+    }
+
+    @keyframes lilySway {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(-3deg); }
+    }
+
+    @media (min-width: 900px) {
+      .lily-illustration {
+        margin-top: 0;
+      }
+    }
+
+    .lily-stem {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      height: 110px;
+      background: linear-gradient(to bottom, #6a8f64, #3f5f3a);
+      border-radius: 999px;
+      transform: translateX(-50%);
+    }
+
+    .lily-leaf {
+      position: absolute;
+      width: 54px;
+      height: 18px;
+      border-radius: 60% 40% 60% 40%;
+      background: radial-gradient(circle at 10% 30%, #b3d4a4, #6a9160);
+    }
+
+    .lily-leaf.left {
+      bottom: 22px;
+      left: 8px;
+      transform: rotate(-20deg);
+    }
+
+    .lily-leaf.right {
+      bottom: 40px;
+      right: 8px;
+      transform: rotate(18deg);
+    }
+
+    .lily-bloom {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      width: 104px;
+      height: 104px;
+      transform: translateX(-50%) rotate(-4deg);
+    }
+
+    .lily-petal {
+      position: absolute;
+      width: 60px;
+      height: 88px;
+      border-radius: 60% 60% 30% 30%;
+      background: radial-gradient(circle at 20% 0%, #ffffff 0, #f6f6ff 40%, #ece7ff 100%);
+      box-shadow: 0 6px 14px rgba(164, 143, 188, 0.4);
+      transform-origin: bottom center;
+      border: 1px solid rgba(215, 203, 240, 0.9);
+    }
+
+    .lily-petal.center {
+      left: 50%;
+      bottom: 2px;
+      transform: translateX(-50%);
+      z-index: 3;
+    }
+
+    .lily-petal.left {
+      left: 8px;
+      bottom: 10px;
+      transform: rotate(-26deg);
+      z-index: 2;
+    }
+
+    .lily-petal.right {
+      right: 8px;
+      bottom: 10px;
+      transform: rotate(26deg);
+      z-index: 2;
+    }
+
+    .lily-heart {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 0%, #fff9d8 0, #f0d77a 80%);
+      box-shadow: 0 2px 7px rgba(208, 171, 87, 0.7);
+    }
+
+    .lily-stamen {
+      position: absolute;
+      width: 2px;
+      height: 26px;
+      background: #d38b39;
+      bottom: 34px;
+      transform-origin: bottom;
+    }
+
+    .lily-stamen::after {
+      content: "";
+      position: absolute;
+      top: -5px;
+      left: -3px;
+      width: 9px;
+      height: 9px;
+      border-radius: 40%;
+      background: #f5e093;
+      box-shadow: 0 0 0 1px rgba(189, 148, 57, 0.6);
+    }
+
+    .lily-stamen:nth-child(1) { left: 35%; transform: rotate(-10deg); }
+    .lily-stamen:nth-child(2) { left: 50%; transform: rotate(0); }
+    .lily-stamen:nth-child(3) { left: 65%; transform: rotate(10deg); }
+
+    /* MAIN LAYOUT */
+    .main-content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Staggered card animations */
+    .main-content > section {
+      opacity: 0;
+      transform: translateY(15px);
+      animation: fadeInUpStagger 0.6s ease-out 0.8s forwards;
+    }
+
+    .main-content > aside {
+      opacity: 0;
+      transform: translateY(15px);
+      animation: fadeInUpStagger 0.6s ease-out 1s forwards;
+    }
+
+    @keyframes fadeInUpStagger {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .main-content {
+        grid-template-columns: 1.25fr 1fr;
+        gap: 32px;
+      }
+    }
+
+    .card {
+      background: rgba(255, 252, 255, 0.95);
+      border-radius: 20px;
+      padding: 18px 18px 16px;
+      border: 1px solid rgba(224, 203, 240, 0.9);
+      box-shadow: 0 10px 28px rgba(177, 149, 210, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #7b5a9f;
+    }
+
+    .card-badge {
+      font-size: 0.7rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(188, 164, 216, 0.8);
+      background: rgba(255, 255, 255, 0.85);
+      color: #7b638f;
+    }
+
+    .card-body {
+      font-size: 0.9rem;
+      color: #5f4a66;
+      line-height: 1.5;
+    }
+
+    .card-footer {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #e6c7ff, #c9a2f0);
+      color: #3d274e;
+      box-shadow: 0 10px 22px rgba(153, 117, 212, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(153, 117, 212, 0.4);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(205, 183, 224, 0.9);
+      color: #6e587f;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(250, 246, 255, 0.98);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(178, 149, 216, 0.25);
+    }
+
+    .btn span.icon {
+      font-size: 1rem;
+    }
+
+    /* HIDDEN LETTER / POEM */
+    .hidden-letter {
+      margin-top: 10px;
+      border-radius: 16px;
+      padding: 14px 16px 14px;
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px dashed rgba(204, 179, 225, 0.9);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #4c384f;
+      display: none;
+    }
+
+    .hidden-letter.active {
+      display: block;
+      animation: fadeInUp 0.28s ease-out;
+    }
+
+    .hidden-letter p + p {
+      margin-top: 6px;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* LILY PETAL MESSAGES – FIXED SHAPE */
+    .petal-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 540px) {
+      .petal-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .petal-message {
+      border-radius: 18px;
+      padding: 9px 10px 8px;
+      background: radial-gradient(circle at 10% 0%, #f8f2ff, #ebddff);
+      border: 1px solid rgba(192, 168, 224, 0.9);
+      font-size: 0.8rem;
+      cursor: pointer;
+      position: relative;
+      overflow: visible;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .petal-message::before {
+      content: "";
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.9), transparent);
+      top: -26px;
+      right: -18px;
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .petal-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      color: #7653a0;
+      z-index: 1;
+    }
+
+    .petal-label span.dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 0 0 1px rgba(139, 115, 189, 0.9);
+    }
+
+    .petal-text {
+      color: #5c4675;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.2s ease;
+      z-index: 1;
+    }
+
+    .petal-message.active .petal-text {
+      opacity: 1;
+      max-height: 200px;
+      margin-top: 3px;
+    }
+
+    .petal-hint {
+      font-size: 0.75rem;
+      color: #7d628b;
+      margin-top: 5px;
+    }
+
+    /* RANDOM WISH SECTION */
+    .wish-box {
+      margin-top: 12px;
+      border-radius: 16px;
+      padding: 12px 12px 11px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px dashed rgba(194, 173, 220, 0.9);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wish-text {
+      font-size: 0.88rem;
+      color: #4e3b5b;
+      min-height: 24px;
+    }
+
+    .wish-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #8f6bb2;
+    }
+
+    /* SIDE PANEL */
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* PHOTO CARD FOR ANJALI */
+    .photo-card {
+      border-radius: 20px;
+      padding: 12px 12px 10px;
+      background: rgba(247, 243, 255, 0.98);
+      border: 1px solid rgba(211, 188, 235, 0.9);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    .photo-frame {
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(135, 118, 177, 0.35);
+      background: #111;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .photo-caption {
+      font-size: 0.8rem;
+      color: #5a4570;
+      text-align: center;
+    }
+
+    .side-note {
+      border-radius: 18px;
+      padding: 14px 14px 12px;
+      background: rgba(252, 248, 255, 0.96);
+      border: 1px solid rgba(222, 203, 240, 0.9);
+      font-size: 0.84rem;
+      color: #5f476e;
+    }
+
+    .side-note strong {
+      color: #7f589f;
+    }
+
+    .mini-gallery {
+      border-radius: 18px;
+      padding: 14px;
+      background: linear-gradient(135deg, #fdf8ff, #f1e4ff);
+      border: 1px solid rgba(211, 188, 235, 0.9);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mini-gallery-title {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: #7f5caa;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .memory-pill {
+      font-size: 0.8rem;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px dashed rgba(191, 170, 223, 0.9);
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .memory-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 10px rgba(163, 137, 212, 0.35);
+    }
+
+    .memory-display {
+      margin-top: 4px;
+      font-size: 0.82rem;
+      color: #4f395f;
+      min-height: 20px;
+    }
+
+    /* FOOTER */
+    .footer {
+      margin-top: 24px;
+      font-size: 0.78rem;
+      text-align: center;
+      color: #8f719e;
+      max-width: 1100px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* MUSIC TOGGLE BUTTON */
+    .music-toggle {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.95);
+      border: 2px solid rgba(211, 179, 232, 0.9);
+      box-shadow: 0 8px 20px rgba(177, 149, 210, 0.25);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      z-index: 1000;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .music-toggle:hover {
+      transform: scale(1.1);
+      box-shadow: 0 12px 28px rgba(177, 149, 210, 0.35);
+    }
+
+    .music-toggle:active {
+      transform: scale(0.95);
+    }
+
+    @media (max-width: 700px) {
+      .music-toggle {
+        width: 48px;
+        height: 48px;
+        font-size: 1.5rem;
+        bottom: 16px;
+        right: 16px;
+      }
+    }
+
+    /* HIDDEN AUDIO ELEMENT */
+    #bgMusic {
+      display: none;
+    }
+
+    /* EXTRA FALLING SAKURA PETALS */
+    .falling-petal {
+      position: fixed;
+      width: 16px;
+      height: 24px;
+      border-radius: 60% 60% 40% 40%;
+      background: radial-gradient(circle at 30% 0%, rgba(255, 230, 245, 0.9) 0, rgba(255, 191, 220, 0.7) 70%);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0;
+      animation: fallPetal var(--fall-duration, 15s) linear infinite;
+      animation-delay: var(--fall-delay, 0s);
+      left: var(--fall-left, 10%);
+    }
+
+    @keyframes fallPetal {
+      0% {
+        transform: translateY(-100px) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      5% {
+        opacity: 0.8;
+      }
+      50% {
+        transform: translateY(calc(50vh)) translateX(var(--fall-drift, 30px)) rotate(180deg);
+        opacity: 0.7;
+      }
+      95% {
+        opacity: 0.5;
+      }
+      100% {
+        transform: translateY(calc(100vh + 100px)) translateX(var(--fall-drift-end, 60px)) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Disable falling petals on very small screens for performance */
+    @media (max-width: 480px) {
+      .falling-petal {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sakura header background -->
+  <div class="sakura-header-bg"></div>
+
+  <!-- Background music (hidden) -->
+  <audio id="bgMusic" loop>
+    <source src="bg-music.mp3" type="audio/mpeg">
+    <source src="bg-music.mp3.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Music toggle button -->
+  <button class="music-toggle" id="musicToggle" aria-label="Toggle background music">
+    🌸
+  </button>
+
+  <!-- Extra falling sakura petals with random positions and drift -->
+  <div class="falling-petal" style="--fall-left: 8%; --fall-delay: 0s; --fall-duration: 18s; --fall-drift: 25px; --fall-drift-end: 45px;"></div>
+  <div class="falling-petal" style="--fall-left: 22%; --fall-delay: 2s; --fall-duration: 20s; --fall-drift: -30px; --fall-drift-end: -55px;"></div>
+  <div class="falling-petal" style="--fall-left: 38%; --fall-delay: 4s; --fall-duration: 16s; --fall-drift: 35px; --fall-drift-end: 70px;"></div>
+  <div class="falling-petal" style="--fall-left: 52%; --fall-delay: 1s; --fall-duration: 19s; --fall-drift: -20px; --fall-drift-end: -40px;"></div>
+  <div class="falling-petal" style="--fall-left: 68%; --fall-delay: 3s; --fall-duration: 17s; --fall-drift: 28px; --fall-drift-end: 50px;"></div>
+  <div class="falling-petal" style="--fall-left: 82%; --fall-delay: 5s; --fall-duration: 21s; --fall-drift: -35px; --fall-drift-end: -65px;"></div>
+  <div class="falling-petal" style="--fall-left: 15%; --fall-delay: 6s; --fall-duration: 18s; --fall-drift: 22px; --fall-drift-end: 42px;"></div>
+  <div class="falling-petal" style="--fall-left: 32%; --fall-delay: 7s; --fall-duration: 20s; --fall-drift: -25px; --fall-drift-end: -48px;"></div>
+  <div class="falling-petal" style="--fall-left: 58%; --fall-delay: 8s; --fall-duration: 16s; --fall-drift: 32px; --fall-drift-end: 58px;"></div>
+  <div class="falling-petal" style="--fall-left: 75%; --fall-delay: 9s; --fall-duration: 19s; --fall-drift: -28px; --fall-drift-end: -52px;"></div>
+  <div class="falling-petal" style="--fall-left: 12%; --fall-delay: 10s; --fall-duration: 17s; --fall-drift: 30px; --fall-drift-end: 55px;"></div>
+  <div class="falling-petal" style="--fall-left: 45%; --fall-delay: 11s; --fall-duration: 22s; --fall-drift: -22px; --fall-drift-end: -42px;"></div>
+  <div class="falling-petal" style="--fall-left: 65%; --fall-delay: 12s; --fall-duration: 18s; --fall-drift: 26px; --fall-drift-end: 48px;"></div>
+  <div class="falling-petal" style="--fall-left: 88%; --fall-delay: 13s; --fall-duration: 19s; --fall-drift: -32px; --fall-drift-end: -60px;"></div>
+  <div class="falling-petal" style="--fall-left: 5%; --fall-delay: 14s; --fall-duration: 20s; --fall-drift: 24px; --fall-drift-end: 44px;"></div>
+
+  <div class="container">
+    <!-- background petals -->
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+
+    <!-- sakura tree -->
+    <div class="sakura-tree" aria-hidden="true">
+      <div class="sakura-trunk"></div>
+      <div class="sakura-branch left"></div>
+      <div class="sakura-branch right"></div>
+      <div class="sakura-canopy"></div>
+      <!-- falling petals from the tree -->
+      <div class="sakura-petal"></div>
+      <div class="sakura-petal"></div>
+      <div class="sakura-petal"></div>
+      <div class="sakura-petal"></div>
+      <div class="sakura-petal"></div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="title-block">
+        <div class="tag">
+          <span class="tag-dot"></span>
+          10TH DECEMBER • BIRTHDAY IN LILIES
+        </div>
+
+        <h1>Happy Birthday, <span class="name">Anjali</span> 🌸</h1>
+
+        <p class="subtitle">
+          Another 10th of December with you in the world is automatically a better day.  
+          I wanted a small corner on the internet that’s just yours.
+        </p>
+      </div>
+
+      <!-- CLICKABLE LILY -->
+      <div class="lily-illustration" id="lilyClickArea" aria-label="Click the lily to open your note">
+        <div class="lily-bloom">
+          <div class="lily-petal center"></div>
+          <div class="lily-petal left"></div>
+          <div class="lily-petal right"></div>
+          <div class="lily-heart"></div>
+          <div class="lily-stamen"></div>
+          <div class="lily-stamen"></div>
+          <div class="lily-stamen"></div>
+        </div>
+        <div class="lily-stem"></div>
+        <div class="lily-leaf left"></div>
+        <div class="lily-leaf right"></div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- LEFT: CARD -->
+      <section>
+        <article class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <span>📜 Birthday note</span>
+            </div>
+            <span class="card-badge">You can also click the lily</span>
+          </div>
+
+          <div class="card-body">
+            <p>
+              We’ve been through different versions of “us” – and I’m genuinely glad
+              that the current version still has you in my life.
+              Think of this page like a small vase of lilies on your table,
+              just sitting here for you whenever you feel like opening it.
+            </p>
+
+            <div class="card-footer">
+              <button class="btn btn-primary" id="openLetterBtn">
+                <span class="icon">🌼</span>
+                Open your birthday note
+              </button>
+              <button class="btn btn-ghost" id="openPoemBtn">
+                <span class="icon">📖</span>
+                Read a little poem
+              </button>
+              <button class="btn btn-ghost" id="randomWishBtn">
+                <span class="icon">🌱</span>
+                New lily line
+              </button>
+            </div>
+
+            <!-- HIDDEN NOTE -->
+            <div class="hidden-letter" id="hiddenLetter">
+              <p>
+                Dear Anjali,
+              </p>
+              <p>
+                Another 10th December, another reason to be a little extra
+                grateful that you exist.
+              </p>
+              <p>
+                We’ve moved through phases – from almost-strangers, to something more,
+                to this comfortable “close friend who still knows a lot about me” stage.
+                Through all of that, one thing stayed the same: you’ve always mattered to me.
+              </p>
+              <p>
+                I hope this year treats you gently.
+                I hope you get more days where you actually feel understood,
+                more people who notice the small efforts you put in,
+                and more moments that make you quietly proud of yourself.
+              </p>
+              <p>
+                Even if we joke around a lot, I mean this seriously:
+                I’m rooting for you. From a little distance sometimes,
+                but always, genuinely, rooting for you.
+              </p>
+              <p>
+                Happy Birthday, Anjali.  
+                May your days open up for you like lilies in good light.
+              </p>
+            </div>
+
+            <!-- POEM BOX -->
+            <div class="hidden-letter" id="poemBox">
+              <p>
+                Five years ago, I let go of a hand<br>
+                Not gently, not kindly — more like a storm<br>
+                Raging through a world I couldn't understand,<br>
+                When nothing in me felt safe or warm.
+              </p>
+              <p>
+                I was drowning in silence, in books, in grief,<br>
+                Someone dear had slipped into the dark.<br>
+                And all I knew was how to leave —<br>
+                Not how to speak, or mend, or mark.
+              </p>
+              <p>
+                You came with light I wasn’t ready to hold,<br>
+                Offered laughter where I carried loss.<br>
+                But my hands were full of broken things,<br>
+                And you paid the cost.
+              </p>
+              <p>
+                Now I hear you still care — a bittersweet song,<br>
+                Soft as the memory of who we were.<br>
+                And I wonder if I was the one who was wrong,<br>
+                If time just made me blur.
+              </p>
+              <p>
+                I liked you more than I ever said,<br>
+                But love felt like a foreign shore.<br>
+                So I sank instead — in fear, in dread —<br>
+                And closed the only open door.
+              </p>
+              <p>
+                I wish I’d left you kinder skies,<br>
+                A softer end, not shards and flame.<br>
+                But sometimes life just brutalizes<br>
+                Every gentle name.
+              </p>
+              <p>
+                If you read this in the quiet air,<br>
+                Know I was never meant to burn you so.<br>
+                And though I couldn't stay back then,<br>
+                I never meant to go.
+              </p>
+            </div>
+
+            <!-- PETAL MESSAGES -->
+            <div class="petal-grid" aria-label="Lily petal messages">
+              <div class="petal-message" data-message="1">
+                <div class="petal-label">
+                  <span class="dot"></span>
+                  Calm petal
+                </div>
+                <div class="petal-text">
+                  If today gets noisy, remember:
+                  it’s your birthday, you’re allowed to switch off, put your phone down,
+                  and breathe for a bit.
+                </div>
+              </div>
+              <div class="petal-message" data-message="2">
+                <div class="petal-label">
+                  <span class="dot"></span>
+                  Memory petal
+                </div>
+                <div class="petal-text">
+                  We didn’t end up exactly how we once imagined,
+                  but I’m honestly glad we didn’t lose each other completely.
+                  That still means a lot.
+                </div>
+              </div>
+              <div class="petal-message" data-message="3">
+                <div class="petal-label">
+                  <span class="dot"></span>
+                  Hope petal
+                </div>
+                <div class="petal-text">
+                  I hope future-you looks back at this version of Anjali
+                  and feels proud of how she kept going, even on the confusing days.
+                </div>
+              </div>
+            </div>
+            <p class="petal-hint">Tap a petal – each one is holding a small line just for you. 🌸</p>
+
+            <!-- RANDOM WISH -->
+            <div class="wish-box">
+              <div class="wish-label">Lily line of the moment</div>
+              <div class="wish-text" id="wishText">
+                Click “New lily line” whenever you feel like hearing something soft.
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- RIGHT: SIDE PANEL -->
+      <aside class="side-panel">
+        <!-- PHOTO CARD WITH HER IMAGE -->
+        <div class="photo-card">
+          <div class="photo-frame">
+            <!-- rename your file to anjali-photo.jpg or change this path -->
+            <img src="anjali-photo.jpg" alt="Anjali holding flowers">
+          </div>
+          <div class="photo-caption">
+            Pretty little moment I didn’t want to lose to scrolling. 💙
+          </div>
+        </div>
+
+        <div class="side-note">
+          <p><strong>Just a small note</strong></p>
+          <p style="margin-top: 6px;">
+            No dramatic speech, no over-the-top romance —
+            just a simple thank you for every version of “us” we’ve had
+            and for the fact that you’re still here in my story.
+          </p>
+        </div>
+
+        <div class="mini-gallery">
+          <div class="mini-gallery-title">
+            <span>📎 Small reminders</span>
+          </div>
+          <button class="memory-pill" data-memory="0">
+            You don’t have to “figure it all out” this year
+          </button>
+          <button class="memory-pill" data-memory="1">
+            You’re better than you give yourself credit for
+          </button>
+          <button class="memory-pill" data-memory="2">
+            Some people are quietly cheering for you
+          </button>
+          <div class="memory-display" id="memoryDisplay">
+            Click any of these for a tiny reminder.
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      Made for Anjali • 10th December • from someone who’s still glad you’re around.
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const openLetterBtn = document.getElementById("openLetterBtn");
+      const hiddenLetter = document.getElementById("hiddenLetter");
+      const randomWishBtn = document.getElementById("randomWishBtn");
+      const wishText = document.getElementById("wishText");
+      const petalMessages = document.querySelectorAll(".petal-message");
+      const memoryPills = document.querySelectorAll(".memory-pill");
+      const memoryDisplay = document.getElementById("memoryDisplay");
+      const lilyClickArea = document.getElementById("lilyClickArea");
+      const openPoemBtn = document.getElementById("openPoemBtn");
+      const poemBox = document.getElementById("poemBox");
+      
+      // Background music control
+      const bgMusic = document.getElementById("bgMusic");
+      const musicToggle = document.getElementById("musicToggle");
+      let musicStarted = false;
+      let isPlaying = false;
+
+      // Set initial volume
+      bgMusic.volume = 0.3;
+
+      // Start music on first user interaction
+      function startMusicOnInteraction() {
+        if (!musicStarted) {
+          bgMusic.play().then(() => {
+            musicStarted = true;
+            isPlaying = true;
+            musicToggle.textContent = "🌸";
+          }).catch((err) => {
+            console.log("Music autoplay prevented:", err);
+          });
+        }
+      }
+
+      // Add event listeners for user interaction
+      document.addEventListener("click", startMusicOnInteraction, { once: true });
+      document.addEventListener("touchstart", startMusicOnInteraction, { once: true });
+
+      // Toggle music play/pause
+      musicToggle.addEventListener("click", function() {
+        if (!musicStarted) {
+          bgMusic.play().then(() => {
+            musicStarted = true;
+            isPlaying = true;
+            musicToggle.textContent = "🌸";
+          }).catch((err) => {
+            console.log("Music play failed:", err);
+          });
+        } else {
+          if (isPlaying) {
+            bgMusic.pause();
+            isPlaying = false;
+            musicToggle.textContent = "🔇";
+          } else {
+            bgMusic.play();
+            isPlaying = true;
+            musicToggle.textContent = "🌸";
+          }
+        }
+      });
+
+      function toggleLetter() {
+        hiddenLetter.classList.toggle("active");
+        if (hiddenLetter.classList.contains("active")) {
+          openLetterBtn.innerHTML = '<span class="icon">🌼</span> Hide birthday note';
+        } else {
+          openLetterBtn.innerHTML = '<span class="icon">🌼</span> Open your birthday note';
+        }
+      }
+
+      function togglePoem() {
+        poemBox.classList.toggle("active");
+        if (poemBox.classList.contains("active")) {
+          openPoemBtn.innerHTML = '<span class="icon">📖</span> Hide poem';
+        } else {
+          openPoemBtn.innerHTML = '<span class="icon">📖</span> Read a little poem';
+        }
+      }
+
+      // BUTTON + LILY BOTH OPEN THE NOTE
+      openLetterBtn.addEventListener("click", toggleLetter);
+      lilyClickArea.addEventListener("click", toggleLetter);
+
+      // POEM BUTTON
+      openPoemBtn.addEventListener("click", togglePoem);
+
+      // RANDOM LILY LINES
+      const wishes = [
+        "I hope this year gives you more reasons to be quietly proud of yourself, Anjali.",
+        "May your 10th-of-December energy last the whole year – soft, special and a little bit bright.",
+        "I hope you find people and places where you don’t feel like you have to explain yourself too much.",
+        "May this year be kinder to your mind than the last one, and softer on your heart too.",
+        "I hope you never forget that even on average days, you still matter to the people who’ve known you closely.",
+        "May there always be at least one person you can text at 2 AM — and know they actually care. (Yes, I’m including myself in that list.)"
+      ];
+
+      randomWishBtn.addEventListener("click", () => {
+        const index = Math.floor(Math.random() * wishes.length);
+        wishText.textContent = wishes[index];
+      });
+
+      // PETAL MESSAGES TOGGLE
+      petalMessages.forEach((petal) => {
+        petal.addEventListener("click", () => {
+          petal.classList.toggle("active");
+        });
+      });
+
+      // SMALL REMINDERS
+      const memories = [
+        "You’re allowed to move slowly, change plans and redirect your life as many times as you need. There’s no fixed script.",
+        "You’ve handled more than you talk about. That already says a lot about your strength.",
+        "Even if it doesn’t always feel like it, there are people (including me) quietly glad that you exist."
+      ];
+
+      memoryPills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const index = parseInt(pill.getAttribute("data-memory"), 10);
+          memoryDisplay.textContent = memories[index] || "";
+        });
+      });
+    });
+  </script>
+</body>
+</html>
